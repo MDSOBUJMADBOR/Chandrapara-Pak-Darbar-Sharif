@@ -116,33 +116,132 @@
 
 ---
 
-## 🛠️ প্রযুক্তি স্ট্যাক ও আর্কিটেকচার
+## 🛠️ প্রযুক্তি স্ট্যাক ও আর্কিটেকচার (Technology Stack & Architecture)
 
+সিস্টেমটি একটি আধুনিক, স্কেলেবল ও উচ্চ-পারফরম্যান্স **৩-স্তরীয় আর্কিটেকচার (3-Tier Decoupled Architecture)** অনুসরণ করে নির্মিত হয়েছে। ফ্রন্টএন্ড এবং ব্যাকএন্ড সম্পূর্ণ আলাদা রেখে RESTful API-এর মাধ্যমে তাদের মধ্যে সংযোগ স্থাপন করা হয়েছে।
+
+### ১. আর্কিটেকচার ফ্লোচার্ট (High-Level Architecture Diagram)
+
+```mermaid
+graph TD
+    subgraph ClientLayer ["১. ক্লায়েন্ট ও ডিভাইস স্তর (Client Tier)"]
+        A1["📱 মোবাইল ইউজার (খাদেম/মাঠকর্মী)"]
+        A2["💻 ডেস্কটপ / ল্যাপটপ (অ্যাডমিন/ডাটা এন্ট্রি)"]
+        A3["🖨️ A4 প্রিন্টার / PDF এক্সপোর্টার"]
+    end
+
+    subgraph PresentationLayer ["২. ফ্রন্টএন্ড প্রেজেন্টেশন স্তর (Next.js 16 + React 19)"]
+        B1["🧭 App Router (/allanser, /dashboard, /profile)"]
+        B2["🎨 Tailwind CSS v4 + Hind Siliguri UI"]
+        B3["🛡️ Better Auth Client (রোল ও সেশন ভ্যালিডেশন)"]
+        B4["⚡ Client Fetch Layer (REST API Integration)"]
+    end
+
+    subgraph ServiceLayer ["৩. ব্যাকএন্ড অ্যাপ্লিকেশন ও বিজনেস লজিক স্তর (Node.js + Express)"]
+        C1["🚪 Express Router (CORS & Body Parser)"]
+        C2["👮 Auth & Role Controller (/api/users)"]
+        C3["📋 Ansar CRUD Controller (/api/anser)"]
+        C4["⚙️ Mongoose Schema Validation"]
+    end
+
+    subgraph DataLayer ["৪. ডাটা স্টোরেজ ও পারসিস্টেন্স স্তর (MongoDB Database)"]
+        D1[("📦 MongoDB Atlas / Local Server")]
+        D2["👤 'user' কালেকশন (Better Auth)"]
+        D3["🎖️ 'ansers' কালেকশন (আনসার সদস্যদের তথ্য)"]
+    end
+
+    A1 -->|Responsive UI| B1
+    A2 -->|Admin / Management UI| B1
+    A3 -->|A4 Print Engine| B1
+
+    B1 --- B2
+    B1 --- B3
+    B1 --> B4
+
+    B4 -->|HTTP REST API Calls :5000| C1
+    C1 --> C2
+    C1 --> C3
+    C2 --> C4
+    C3 --> C4
+
+    C4 -->|Mongoose Queries| D1
+    D1 --- D2
+    D1 --- D3
 ```
-[ Frontend: Next.js 16 (React 19) ] 
-       │ 
-       ├── Client Session ──► Better Auth (MongoDB Adapter)
-       │
-       └── REST API Call  ──► [ Backend: Express.js API (Port 5000) ]
-                                      │
-                                      └── Mongoose ODM ──► [ MongoDB Database ]
+
+---
+
+### ২. বিস্তারিত লেয়ার ও উপাংশসমূহ (Architectural Layers)
+
+| স্তর (Layer) | ব্যবহৃত মূল প্রযুক্তি | দায়িত্ব ও কাজের পরিধি |
+|---|---|---|
+| **ক্লায়েন্ট স্তর (Client Layer)** | যেকোনো আধুনিক ওয়েব ব্রাউজার (Chrome, Firefox, Safari, Edge) | ব্যবহারকারীর ইনপুট গ্রহণ, রেসপন্সিভ টাচ ও ক্লিক হ্যান্ডলিং এবং হার্ডওয়্যার প্রিন্ট ইন্টারফেস। |
+| **প্রেজেন্টেশন স্তর (Frontend UI/UX)** | **Next.js 16.4.3**, **React 19.3.0**, **Tailwind CSS v4** | সার্ভার ও ক্লায়েন্ট রেন্ডারিং, রাউটিং, এনিমেশন, মোডাল ডায়ালগ ও বাংলা ফন্ট ম্যানেজমেন্ট। |
+| **সেশন ও অথ স্তর (Auth & State)** | **Better Auth 1.7.15** + MongoDB Adapter | নিরাপদ পাসওয়ার্ড হ্যাশিং, কুকি/টোকেন সেশন পরিচালনা এবং রোল-ভিত্তিক অ্যাক্সেস নিয়ন্ত্রণ। |
+| **এপিআই ও লজিক স্তর (Backend API)** | **Node.js (ESM)**, **Express.js 4.21.2** | ক্লায়েন্টের রিকোয়েস্ট যাচাই, ডাটা স্যানিটাইজেশন, ফিল্টারিং ও বিজনেস রুলস বাস্তবায়ন। |
+| **ডাটাবেজ স্তর (Persistence Layer)** | **MongoDB 8+**, **Mongoose 8.9.5** | আনসারদের তথ্য ও ইউজার ডাটার দীর্ঘস্থায়ী এবং সুরক্ষিত ডকুমেন্ট-ভিত্তিক স্টোরেজ। |
+
+---
+
+### ৩. পূর্ণাঙ্গ প্রযুক্তি স্ট্যাক টেবিল (Detailed Tech Stack)
+
+#### ক. ফ্রন্টএন্ড টেকনোলজি (Frontend Stack)
+| টুল / প্রযুক্তি | সংস্করণ | ভূমিকা ও ব্যবহারের কারণ |
+|---|:---:|---|
+| **Next.js** | `16.4.3` | মূল ফ্রেমওয়ার্ক; আধুনিক App Router, ফাস্ট পেজ লোডিং ও অপ্টিমাইজড অ্যাসেট ডেলিভারি। |
+| **React** | `19.3.0` | ডাইনামিক ইউজার ইন্টারফেস, স্টেট ম্যানেজমেন্ট ও কনকারেন্ট রেন্ডারিং। |
+| **TypeScript** | `5.x` | স্ট্যাটিক টাইপ সেফটি; কম্পাইল টাইমে বাগ ও এরর রোধ। |
+| **Tailwind CSS** | `v4.0` | ইউটিলিটি-ফার্স্ট আল্ট্রাফাস্ট CSS ইঞ্জিন; ডার্ক গ্রিন ও গোল্ডেন ইসলামিক থিমিং। |
+| **Hind Siliguri** | Google Font | বাংলা বর্ণমালার সর্বোত্তম পাঠযোগ্যতা ও খাতার মতো শৈল্পিক উপস্থাপনা। |
+| **Lucide React** | `1.66.0` | পরিচ্ছন্ন, ভেক্টর আইকন সেট (বাটন, কার্ড, ফিল্টার ও অ্যাকশন)। |
+| **React Toastify** | `11.2.0` | সাফল্য ও সতর্কতার পপআপ নোটিফিকেশন প্রদর্শন। |
+
+#### খ. ব্যাকএন্ড টেকনোলজি (Backend Stack)
+| টুল / প্রযুক্তি | সংস্করণ | ভূমিকা ও ব্যবহারের কারণ |
+|---|:---:|---|
+| **Node.js** | `v18+ / v20+` | নন-ব্লকিং, ইভেন্ট-ড্রিভেন অ্যাসিঙ্ক্রোনাস জাভাস্ক্রিপ্ট রানটাইম এনভায়রনমেন্ট। |
+| **Express.js** | `4.21.2` | দ্রুত ও শক্তিশালী RESTful এপিআই রাউটিং ও কন্ট্রোলার মিডলওয়্যার। |
+| **Mongoose** | `8.9.5` | MongoDB-এর জন্য নির্ভরযোগ্য স্কিমা ভ্যালিডেশন, টাইপ কাস্টিং ও কুয়েরি হ্যান্ডলার। |
+| **CORS** | `2.8.5` | ক্লায়েন্ট (`:3000`) ও সার্ভার (`:5000`)-এর মধ্যে নিরাপদ ক্রস-অরিজিন ডাটা আদান-প্রদান। |
+| **Nodemon** | `3.1.9` | ডেভেলপমেন্ট চলাকালীন কোড পরিবর্তনের সাথে সাথে অটোমেটিক সার্ভার রিস্টার্ট। |
+
+#### গ. নিরাপত্তা ও ডাটাবেজ (Security & Database Stack)
+| প্রযুক্তি | ভূমিকা ও কার্যকারিতা |
+|---|---|
+| **MongoDB** | নোএসকিউএল (NoSQL) ডকুমেন্ট ডাটাবেজ; যেকোনো পরিমাণের আনসার রেকর্ড সহজে সংরক্ষণে সক্ষম। |
+| **Better Auth** | সর্বাধুনিক অথেনটিকেশন সলিউশন; সেশন টোকেন, রোল ভ্যালিডেশন ও কুকি সিকিউরিটি। |
+| **Role Guard Engine** | `admin`, `groupleader`, `assistantgroupleader`, `user` রোলের সঠিক অধিকার যাচাই। |
+| **Print Interceptor** | ব্রাউজারের প্রিন্ট ডায়ালগ এবং `Ctrl+P` ইভেন্ট পর্যবেক্ষণ করে অননুমোদিত প্রিন্ট প্রতিহতকরণ। |
+
+---
+
+### ৪. ডাটা প্রবাহ ও লাইফসাইকেল (Data Flow Lifecycle)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor ইউজার as 👤 ব্যবহারকারী / খাদেম
+    participant UI as 🖥️ Next.js ক্লায়েন্ট (Frontend)
+    participant Auth as 🛡️ Better Auth সেশন
+    participant API as ⚙️ Express.js সার্ভার (Backend)
+    participant DB as 📦 MongoDB ডাটাবেজ
+
+    ইউজার->>UI: আনসার তালিকা দেখা / প্রিন্ট ক্লিক
+    UI->>Auth: ইউজারের ভূমিকা (Role) ও সেশন যাচাই
+    
+    alt ইউজার Admin নয় কিন্তু প্রিন্ট করতে চায়
+        Auth-->>UI: অনুমতি নেই (Unauthorized)
+        UI-->>ইউজার: ❌ সতর্কবার্তা: "শুধুমাত্র অ্যাডমিন প্রিন্ট করতে পারবেন"
+    else অনুমতি বৈধ (Authorized)
+        Auth-->>UI: অনুমতি অনুমোদিত (admin / groupleader)
+        UI->>API: GET /api/anser (সার্ভার ফেচ)
+        API->>DB: Ansar.find().sort({ createdAt: -1 })
+        DB-->>API: আনসারদের কাঁচা ডাটা
+        API-->>UI: JSON রেসপন্স { success: true, data: [...] }
+        UI->>UI: ন্যাচারাল সিরিয়াল সর্টিং (১ → ৯ ক্রম)
+        UI-->>ইউজার: 🖨️ প্রতি পাতায় ১৪ জন করে সাজানো রেজিস্টার ভিউ
+    end
 ```
-
-### ফ্রন্টএন্ড প্রযুক্তি:
-- **ফ্রেমওয়ার্ক:** [Next.js 16.4.3](https://nextjs.org/) (App Router, Server & Client Components)
-- **কোর লাইব্রেরি:** [React 19.3.0](https://react.dev/)
-- **ল্যাঙ্গুয়েজ:** [TypeScript 5](https://www.typescriptlang.org/) (Strict Type Checking)
-- **স্টাইলিং:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **ফন্ট:** Google Hind Siliguri (বাংলা ও ইংরেজি উভয় ভাষার জন্য অপ্টিমাইজড)
-- **অথেনটিকেশন:** [Better Auth 1.7.15](https://www.better-auth.com/)
-- **আইকন:** [Lucide React 1.66.0](https://lucide.dev/)
-- **টাস্ক নোটিফিকেশন:** [React Toastify 11.2.0](https://fkhadra.github.io/react-toastify/)
-
-### ব্যাকএন্ড প্রযুক্তি:
-- **রানটাইম:** Node.js (ES Modules)
-- **ওয়েব সার্ভার:** Express.js 4.21.2
-- **ডাটাবেজ ও ODM:** MongoDB & Mongoose 8.9.5
-- **মিডলওয়্যার:** CORS, Express JSON, Dotenv
 
 ---
 
