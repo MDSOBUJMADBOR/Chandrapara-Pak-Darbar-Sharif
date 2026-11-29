@@ -84,10 +84,10 @@ export const updateUserRole = async (req, res) => {
     const { id } = req.params;
     const { role } = req.body;
 
-    if (!["admin", "groupleader", "user"].includes(role)) {
+    if (!["admin", "groupleader", "assistantgroupleader", "user"].includes(role)) {
       return res.status(400).json({
         success: false,
-        message: "সঠিক রোল নির্বাচন করুন (admin, groupleader, user)",
+        message: "সঠিক রোল নির্বাচন করুন (admin, groupleader, assistantgroupleader, user)",
       });
     }
 

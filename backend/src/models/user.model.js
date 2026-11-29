@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["admin", "groupleader", "user"],
+      enum: ["admin", "groupleader", "assistantgroupleader", "user"],
       default: "user",
     },
     plan: {
