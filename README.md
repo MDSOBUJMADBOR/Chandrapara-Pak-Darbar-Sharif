@@ -492,9 +492,19 @@ Chandrapara Pak Darbar Sharif/
   <p><i>Next.js • React • TypeScript • Node.js • Express • MongoDB • Tailwind CSS</i></p>
 
   <p>
-    📧 <b>ইমেইল:</b> <a href="mailto:sobujmadbor660@gmail.com">sobujmadbor660@gmail.com</a>
+    🌐 <a href="https://md-sobuj-madbor-portflio.vercel.app/" target="_blank"><b>লাইভ পোর্টফোলিও (Portfolio)</b></a> &nbsp;|&nbsp;
+    🐙 <a href="https://github.com/MDSOBUJMADBOR" target="_blank"><b>গিটহাব প্রোফাইল (GitHub)</b></a> &nbsp;|&nbsp;
+    📄 <a href="https://drive.google.com/file/d/1ZX4xrrKTSfjv3HIHGrNSi7kXm0KSiAAp/view?usp=sharing" target="_blank"><b>সিভি / রেজুমে (Resume)</b></a> &nbsp;|&nbsp;
+    📧 <a href="mailto:sobujmadbor660@gmail.com"><b>ইমেইল (Email)</b></a>
   </p>
 </div>
+
+| যোগাযোগের মাধ্যম | বিস্তারিত লিংক ও তথ্য |
+|---|---|
+| 🌐 **পোর্টফোলিও ওয়েবসাইট** | [md-sobuj-madbor-portflio.vercel.app](https://md-sobuj-madbor-portflio.vercel.app/) |
+| 🐙 **গিটহাব প্রোফাইল** | [github.com/MDSOBUJMADBOR](https://github.com/MDSOBUJMADBOR) |
+| 📄 **জীবনবৃত্তান্ত (Resume)** | [Google Drive View Link](https://drive.google.com/file/d/1ZX4xrrKTSfjv3HIHGrNSi7kXm0KSiAAp/view?usp=sharing) |
+| 📧 **ইমেইল অ্যাড্রেস** | [sobujmadbor660@gmail.com](mailto:sobujmadbor660@gmail.com) |
 
 ### 💬 ডেভেলপারের বার্তা:
 > *"চন্দ্রপাড়া পাক দরবার শরীফের ঐতিহাসিক ওরস মোবারক এবং বিভাগীয় আনসার ডিভিশনের নিঃস্বার্থ খেদমতকে ডিজিটাল ও সুশৃঙ্খল কাঠামোর মধ্যে নিয়ে আসার লক্ষ্যে এই প্ল্যাটফর্মটি ভালোবাসা এবং সর্বোচ্চ পেশাদারিত্বের সাথে তৈরি করা হয়েছে।"*
