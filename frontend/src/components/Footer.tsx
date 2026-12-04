@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import {
   MapPin,
   Phone,
-  Mail,
   Clock,
   ChevronRight,
   ArrowUp,
@@ -102,10 +101,16 @@ const Footer = () => {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div>
-                <h3 className="text-white font-bold text-xl sm:text-2xl leading-tight tracking-tight">
-                  চন্দ্রপাড়া পাক দরবার শরীফ
-                </h3>
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <h3 className="text-white font-bold text-xl sm:text-2xl leading-tight tracking-tight">
+                    চন্দ্রপাড়া পাক দরবার শরীফ
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#073624] border border-[#e5b144]/55 text-[#f5bf53] font-bold text-xs shadow-sm whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#e5b144]" />
+                    <span>(দায়রা শরীফ - ০৫)</span>
+                  </span>
+                </div>
                 <p className="text-[#e5b144] text-xs sm:text-sm font-semibold tracking-wide">
                   সদরপুর, ফরিদপুর, বাংলাদেশ
                 </p>
@@ -179,7 +184,6 @@ const Footer = () => {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="font-semibold text-white">দরবার শরীফ কমপ্লেক্স</p>
                   <p className="text-gray-300">চন্দ্রপাড়া, সদরপুর, ফরিদপুর-৭৮২২, বাংলাদেশ</p>
                 </div>
               </div>
@@ -195,21 +199,6 @@ const Footer = () => {
                     className="hover:text-[#e5b144] transition-colors"
                   >
                     +৮৮০ ১৭XX-XXXXXX
-                  </a>
-                </div>
-              </div>
-
-              {/* Email */}
-              <div className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-lg bg-[#073a27] border border-[#0e4e34] flex items-center justify-center flex-shrink-0 text-[#e5b144]">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <div>
-                  <a
-                    href="mailto:info@chandraparadarbar.com"
-                    className="hover:text-[#e5b144] transition-colors"
-                  >
-                    info@chandraparadarbar.com
                   </a>
                 </div>
               </div>
@@ -235,7 +224,8 @@ const Footer = () => {
             {/* Copyright */}
             <div className="text-center sm:text-left">
               <p>
-                © 2026 <strong>চন্দ্রপাড়া পাক দরবার শরীফ</strong>।
+                © 2026 <strong>চন্দ্রপাড়া পাক দরবার শরীফ</strong>{" "}
+                <span className="text-[#e5b144]/90 font-medium">(দায়রা শরীফ - ০৫)</span>।
               </p>
 
             </div>
