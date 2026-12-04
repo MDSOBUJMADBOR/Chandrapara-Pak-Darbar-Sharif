@@ -5,7 +5,6 @@ import {
   Clock,
   MapPin,
   Phone,
-  Mail,
   ArrowRight,
   CalendarDays,
   CheckCircle,
@@ -141,18 +140,13 @@ const NoticeSection = () => {
               </h3>
 
               <div className="space-y-3 text-xs sm:text-sm text-gray-700">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-100 text-[#073624] flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-100 text-[#073624] flex items-center justify-center flex-shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
-                  <div>
-                    <p className="font-semibold text-[#073624]">
-                      দরবার শরীফ কমপ্লেক্স
-                    </p>
-                    <p className="text-gray-600">
-                      চন্দ্রপাড়া, সদরপুর, ফরিদপুর-৭৮২২, বাংলাদেশ
-                    </p>
-                  </div>
+                  <p className="text-gray-700 font-medium">
+                    চন্দ্রপাড়া, সদরপুর, ফরিদপুর-৭৮২২, বাংলাদেশ
+                  </p>
                 </div>
 
                 <div className="flex items-center gap-3">
@@ -160,18 +154,6 @@ const NoticeSection = () => {
                     <Phone className="w-4 h-4" />
                   </div>
                   <span>+৮৮০ ১৭XX-XXXXXX</span>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-100 text-[#073624] flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <a
-                    href="mailto:info@chandraparadarbar.com"
-                    className="hover:text-[#073624] hover:underline"
-                  >
-                    info@chandraparadarbar.com
-                  </a>
                 </div>
               </div>
             </div>
