@@ -107,7 +107,7 @@ const Navbar = () => {
         <div className="container mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
           <div className="flex items-center justify-between gap-2 lg:gap-4">
             {/* Left: Logo & Brand Information */}
-            <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 flex-shrink-0">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
               {/* Circular Emblem with Actual Logo */}
               <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-13 md:h-13 rounded-full overflow-hidden flex-shrink-0 shadow-md border-2 border-[#e5b144]/40 group-hover:scale-105 transition-transform duration-300 bg-amber-50 relative">
                 <Image
@@ -121,10 +121,16 @@ const Navbar = () => {
               </div>
 
               {/* Title & Subtitle */}
-              <div className="flex flex-col min-w-0">
-                <span className="text-[#073624] font-bold text-sm sm:text-base lg:text-xl leading-tight tracking-tight truncate">
-                  চন্দ্রপাড়া পাক দরবার শরীফ
-                </span>
+              <div className="flex flex-col min-w-0 gap-0.5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span className="text-[#073624] font-bold text-sm sm:text-base lg:text-xl leading-tight tracking-tight">
+                    চন্দ্রপাড়া পাক দরবার শরীফ
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-50 via-[#fff8e7] to-amber-50 border border-[#e5b144]/70 text-[#8a460b] font-bold text-[10px] sm:text-xs shadow-2xs whitespace-nowrap">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#e5b144]" />
+                    <span>দায়রা শরীফ - ০৫</span>
+                  </span>
+                </div>
                 <span className="text-[#b65e12] text-[10px] sm:text-xs font-semibold tracking-wide truncate">
                   সদরপুর, ফরিদপুর, বাংলাদেশ
                 </span>
@@ -362,13 +368,19 @@ const Navbar = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="flex flex-col min-w-0">
+                <div className="flex flex-col min-w-0 gap-0.5">
                   <span className="text-[#073624] font-bold text-sm leading-tight truncate">
-                    চন্দ্রপাড়া পাক দরবার
+                    চন্দ্রপাড়া পাক দরবার শরীফ
                   </span>
-                  <span className="text-[#b65e12] text-[10px] font-semibold truncate">
-                    সদরপুর, ফরিদপুর
-                  </span>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-50 via-[#fff8e7] to-amber-50 border border-[#e5b144]/70 text-[#8a460b] font-bold text-[10px] whitespace-nowrap">
+                      <span className="w-1 h-1 rounded-full bg-[#e5b144]" />
+                      <span>(দায়রা শরীফ - ০৫)</span>
+                    </span>
+                    <span className="text-[#b65e12] text-[10px] font-semibold truncate">
+                      সদরপুর, ফরিদপুর
+                    </span>
+                  </div>
                 </div>
               </Link>
 
