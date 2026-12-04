@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { LogIn, UserPlus, Menu, X, LogOut, ChevronDown, User, ShieldCheck, Users, LayoutDashboard } from "lucide-react";
+import { LogIn, UserPlus, Menu, X, LogOut, ChevronDown, User, ShieldCheck, Users, LayoutDashboard, FileText } from "lucide-react";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
 
@@ -47,6 +47,7 @@ const Navbar = () => {
   // All anchor routes for sections
   const navLinks = [
     { title: "সকল আনসার", href: "/allanser", icon: Users },
+    { title: "আনসার আবেদন ফরম", href: "/applyanserform", icon: FileText },
   ];
 
   // Prevent background scroll when sidebar is open
