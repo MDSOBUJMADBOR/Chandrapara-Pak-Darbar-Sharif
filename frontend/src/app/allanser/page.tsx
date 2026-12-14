@@ -256,24 +256,24 @@ export default function AllAnsarPage() {
         return (
             <div
                 key={pageIdx}
-                className="sheet-container page-sheet container mx-auto bg-white rounded-xl shadow-md sm:shadow-lg border border-gray-300 p-3 sm:p-6 md:p-8 mb-6 sm:mb-8 print:shadow-none print:border-none print:p-0 print:mb-0 print:m-0 font-normal text-black"
+                className="sheet-container page-sheet container mx-auto bg-white rounded-xl shadow-md sm:shadow-lg border border-gray-300 p-3 sm:p-6 md:p-8 mb-6 sm:mb-8 print:shadow-none print:border-none print:mb-0 print:rounded-none font-normal text-black"
             >
                 {/* 1. Top Spiritual Invocations */}
-                <div className="flex items-center justify-between text-xs sm:text-base pb-1.5 sm:pb-2 font-normal text-black">
+                <div className="flex items-center justify-between text-xs sm:text-base pb-1.5 sm:pb-2 print:text-[10.5pt] print:pb-1 font-normal text-black">
                     <div className="text-left font-normal text-black">ইয়া আল্লাহ্!</div>
                     <div className="text-center font-normal text-black">ইয়া রাহমানু!!</div>
                     <div className="text-right font-normal text-black">ইয়া রাহীম!!!</div>
                 </div>
 
                 {/* 2. Main Center Title */}
-                <div className="text-center my-1.5 sm:my-3">
-                    <h2 className="text-sm sm:text-xl md:text-2xl tracking-normal text-black uppercase font-normal">
+                <div className="text-center my-1.5 sm:my-3 print:my-1.5">
+                    <h2 className="text-sm sm:text-xl md:text-2xl print:text-[14pt] tracking-normal text-black uppercase font-normal">
                         বিভাগীয় আনসার ডিভিশনের ব্যাজ বিতরণের নামীয় তালিকা
                     </h2>
                 </div>
 
                 {/* 3. Sub-header (অনুষ্ঠানের নাম, বিভাগ, তারিখ) */}
-                <div className="flex flex-wrap items-center justify-between text-[11px] sm:text-sm text-black mb-2.5 sm:mb-3 px-0.5 sm:px-1 gap-1 sm:gap-2 font-normal">
+                <div className="flex flex-wrap items-center justify-between text-[11px] sm:text-sm print:text-[9.5pt] text-black mb-2.5 sm:mb-3 print:mb-2 px-0.5 sm:px-1 print:px-0 gap-1 sm:gap-2 font-normal">
                     <div>
                         <span>অনুষ্ঠানের নাম: </span>
                         <span className="font-normal">{eventName || ""}</span>
@@ -430,13 +430,13 @@ export default function AllAnsarPage() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-100/70 py-3 sm:py-8 px-2 sm:px-4 md:px-6 pb-24 sm:pb-12 print:p-0 print:bg-white text-gray-900 font-sans font-normal">
+        <div className="min-h-screen print:min-h-0 bg-slate-100/70 py-3 sm:py-8 px-2 sm:px-4 md:px-6 pb-24 sm:pb-12 print:p-0 print:bg-white text-gray-900 font-sans font-normal">
             {/* Print stylesheet override */}
             <style dangerouslySetInnerHTML={{
                 __html: `
         @page {
           size: A4 portrait;
-          margin: 8mm 10mm 8mm 10mm;
+          margin: 0;
         }
         @media print {
           ${!isAdmin ? `
@@ -452,7 +452,11 @@ export default function AllAnsarPage() {
               color: #000000 !important;
             }
           ` : `
-          html, body {
+          html, body, main {
+            display: block !important;
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
             margin: 0 !important;
             padding: 0 !important;
             background: #ffffff !important;
@@ -463,15 +467,20 @@ export default function AllAnsarPage() {
           }
           header,
           footer,
+          .Toastify,
           .no-print,
-          .no-print * {
+          .no-print *,
+          .screen-only-sheets {
             display: none !important;
           }
-          .sheet-container {
+          .print-only-sheets {
+            display: block !important;
             width: 100% !important;
-            max-width: 100% !important;
-            padding: 0 !important;
-            margin: 0 !important;
+          }
+          .sheet-container {
+            width: 210mm !important;
+            max-width: 210mm !important;
+            margin: 0 auto !important;
             box-shadow: none !important;
             border: none !important;
             background: #ffffff !important;
@@ -480,10 +489,12 @@ export default function AllAnsarPage() {
             display: flex !important;
             flex-direction: column !important;
             justify-content: flex-start !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            height: 279mm !important;
-            max-height: 279mm !important;
+            width: 210mm !important;
+            min-width: 210mm !important;
+            max-width: 210mm !important;
+            height: 296mm !important;
+            min-height: 296mm !important;
+            max-height: 296mm !important;
             box-sizing: border-box !important;
             page-break-before: auto !important;
             page-break-after: always !important;
@@ -491,8 +502,8 @@ export default function AllAnsarPage() {
             page-break-inside: avoid !important;
             break-inside: avoid !important;
             overflow: hidden !important;
-            margin: 0 !important;
-            padding: 0 !important;
+            margin: 0 auto !important;
+            padding: 8mm 9mm 8mm 9mm !important;
           }
           .page-sheet:last-of-type,
           .page-sheet:last-child {
@@ -501,6 +512,7 @@ export default function AllAnsarPage() {
           }
           .print-table {
             width: 100% !important;
+            min-width: 0 !important;
             border-collapse: collapse !important;
             table-layout: fixed !important;
             border: 1px solid #000000 !important;
@@ -508,23 +520,24 @@ export default function AllAnsarPage() {
           .print-table th,
           .print-table td {
             border: 1px solid #000000 !important;
-            padding: 0 3px !important;
-            height: 8mm !important;
-            max-height: 8.2mm !important;
-            font-size: 9pt !important;
+            padding: 1px 3px !important;
+            height: 8.3mm !important;
+            font-size: 8.5pt !important;
             line-height: 1.15 !important;
             font-weight: normal !important;
             color: #000000 !important;
             text-align: center !important;
             vertical-align: middle !important;
             background: #ffffff !important;
-            white-space: nowrap !important;
-            overflow: hidden !important;
-            text-overflow: ellipsis !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            word-break: break-word !important;
+            overflow-wrap: anywhere !important;
           }
           .print-table thead th {
             height: 6.5mm !important;
-            font-size: 9.5pt !important;
+            font-size: 9pt !important;
           }
           * {
             font-weight: normal !important;
@@ -769,7 +782,7 @@ export default function AllAnsarPage() {
             ) : (
                 <>
                     {/* On-Screen View: Either Paginated (14 items) or All Pages */}
-                    <div className="print:hidden">
+                    <div className="print:hidden screen-only-sheets">
                         {viewMode === "single" ? (
                             <>
                                 {renderSheet(pages[safeCurrentPage - 1] || [], safeCurrentPage - 1)}
@@ -893,7 +906,7 @@ export default function AllAnsarPage() {
                     </div>
 
                     {/* Print Output (Clean A4 pages matching the physical sheets, exactly 14 rows per page) */}
-                    <div className="hidden print:block">
+                    <div className="hidden print:block print-only-sheets">
                         {(printTarget === "current" ? [pages[safeCurrentPage - 1] || []] : pages).map((chunk, idx) =>
                             renderSheet(chunk, printTarget === "current" ? safeCurrentPage - 1 : idx)
                         )}
