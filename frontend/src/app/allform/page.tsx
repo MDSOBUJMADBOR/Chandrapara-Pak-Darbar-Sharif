@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
+import Link from "next/link";
 import {
     FileText,
     Printer,
@@ -15,7 +16,13 @@ import {
     ChevronDown,
     ChevronUp,
     Info,
+    Lock,
+    LogIn,
+    UserPlus,
+    Loader2,
 } from "lucide-react";
+import { toast } from "react-toastify";
+import { authClient } from "@/lib/auth-client";
 import {
     DARBAR_FORMS,
     DarbarFormConfig,
@@ -67,6 +74,9 @@ const initialFillState: FillFormState = {
 };
 
 export default function AllFormPage() {
+    const { data: session, isPending } = authClient.useSession();
+    const isAuthenticated = Boolean(session?.user);
+
     const [searchTerm, setSearchTerm] = useState("");
     const [categoryFilter, setCategoryFilter] = useState<"all" | FormCategory>(
         "all"
@@ -75,6 +85,18 @@ export default function AllFormPage() {
     const [printMode, setPrintMode] = useState<"single" | "all">("single");
     const [showFillPanel, setShowFillPanel] = useState(false);
     const [fillData, setFillData] = useState<FillFormState>(initialFillState);
+
+    // Block Ctrl+P / browser print if user is not logged in
+    useEffect(() => {
+        const handleBeforePrint = (e: Event) => {
+            if (!isAuthenticated) {
+                e.preventDefault();
+                toast.error("ফরম ডাউনলোড বা প্রিন্ট করতে অনুগ্রহ করে লগইন করুন।");
+            }
+        };
+        window.addEventListener("beforeprint", handleBeforePrint);
+        return () => window.removeEventListener("beforeprint", handleBeforePrint);
+    }, [isAuthenticated]);
 
     const filteredForms = useMemo(() => {
         return DARBAR_FORMS.filter((form) => {
@@ -104,14 +126,14 @@ export default function AllFormPage() {
     };
 
     const triggerPrint = (mode: "single" | "all", formId?: number) => {
+        if (!isAuthenticated) {
+            toast.error("ফরম ডাউনলোড বা প্রিন্ট করতে অনুগ্রহ করে লগইন করুন।");
+            return;
+        }
         if (formId) {
             setSelectedFormId(formId);
         }
         setPrintMode(mode);
-        // toast.info(
-        //   "প্রিন্ট অপশন থেকে 'Save as PDF' নির্বাচন করে সরাসরি PDF ডাউনলোড করতে পারবেন।",
-        //   { autoClose: 3500 }
-        // );
         setTimeout(() => {
             window.print();
         }, 120);
@@ -409,8 +431,64 @@ export default function AllFormPage() {
     const formsToRender =
         printMode === "all" ? DARBAR_FORMS : [selectedForm];
 
+    if (isPending) {
+        return (
+            <div className="min-h-[70vh] flex flex-col items-center justify-center bg-slate-100/70 px-4">
+                <Loader2 className="w-9 h-9 animate-spin text-[#073624] mb-3" />
+                <p className="text-sm font-medium text-gray-600">
+                    অ্যাকাউন্ট তথ্য যাচাই করা হচ্ছে...
+                </p>
+            </div>
+        );
+    }
+
+    if (!isAuthenticated) {
+        return (
+            <div className="min-h-[75vh] bg-slate-100/70 py-10 sm:py-16 px-4 flex items-center justify-center">
+                <div className="max-w-lg w-full bg-white rounded-2xl border border-emerald-100 shadow-lg p-6 sm:p-8 text-center space-y-5">
+                    <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#073624] flex items-center justify-center mx-auto">
+                        <Lock className="w-8 h-8 text-[#b65e12]" />
+                    </div>
+
+                    <div className="space-y-2">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#8a460b] text-xs font-semibold">
+                            <FileText className="w-3.5 h-3.5" />
+                            <span>চন্দ্রপাড়া পাক দরবার শরীফ (দায়রা শরীফ - ০৫)</span>
+                        </span>
+                        <h1 className="text-xl sm:text-2xl font-bold text-[#073624]">
+                            আবেদন ফরম ব্যবহার করতে লগইন করুন
+                        </h1>
+                        <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            সকল আবেদন ফরম দেখতে, অনলাইনে পূরণ করতে এবং PDF ডাউনলোড বা
+                            প্রিন্ট করতে আপনার অ্যাকাউন্টে লগইন করুন অথবা নতুন অ্যাকাউন্ট
+                            তৈরি (রেজিস্টার) করুন। লগইন করার পর যেকোনো সদস্যই সকল ফরম
+                            ব্যবহার ও প্রিন্ট করতে পারবেন।
+                        </p>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+                        <Link
+                            href="/login"
+                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#073624] hover:bg-[#0b4b33] text-white text-sm font-semibold shadow-sm transition-colors"
+                        >
+                            <LogIn className="w-4 h-4 text-[#f5bf53]" />
+                            <span>লগইন করুন</span>
+                        </Link>
+                        <Link
+                            href="/register"
+                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-[#8a460b] text-sm font-semibold transition-colors"
+                        >
+                            <UserPlus className="w-4 h-4" />
+                            <span>নতুন অ্যাকাউন্ট (রেজিস্টার)</span>
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
     return (
-        <div className="min-h-screen bg-slate-100/70 py-5 sm:py-8 px-3 sm:px-6 lg:px-8 pb-20 print:p-0 print:bg-white text-gray-900">
+        <div className="min-h-screen print:min-h-0 bg-slate-100/70 py-5 sm:py-8 px-3 sm:px-6 lg:px-8 pb-20 print:p-0 print:bg-white text-gray-900">
             {/* A4 Print Stylesheet */}
             <style
                 dangerouslySetInnerHTML={{
@@ -420,7 +498,11 @@ export default function AllFormPage() {
           margin: 0;
         }
         @media print {
-          html, body {
+          html, body, main {
+            display: block !important;
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
             margin: 0 !important;
             padding: 0 !important;
             background: #ffffff !important;
