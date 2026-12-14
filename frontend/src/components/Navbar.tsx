@@ -47,7 +47,7 @@ const Navbar = () => {
   // All anchor routes for sections
   const navLinks = [
     { title: "সকল আনসার", href: "/allanser", icon: Users },
-    { title: "আনসার আবেদন ফরম", href: "/applyanserform", icon: FileText },
+    { title: "আনসার আবেদন ফরম", href: "/allform", icon: FileText },
   ];
 
   // Prevent background scroll when sidebar is open
