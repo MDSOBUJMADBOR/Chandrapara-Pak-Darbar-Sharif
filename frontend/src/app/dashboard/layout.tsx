@@ -24,15 +24,15 @@ export default function DashboardLayout({
   }, [session, isPending, router]);
 
   return (
-    <div className="min-h-screen bg-gray-50/80 flex flex-col lg:flex-row font-sans">
+    <div className="min-h-screen print:min-h-0 bg-gray-50/80 print:bg-white flex flex-col lg:flex-row print:block font-sans">
       {/* 1. Desktop Fixed/Sticky Sidebar */}
-      <div className="hidden lg:block h-screen sticky top-0 flex-shrink-0 z-40">
+      <div className="hidden lg:block print:hidden h-screen sticky top-0 flex-shrink-0 z-40">
         <DashboardSidebar />
       </div>
 
       {/* 2. Mobile Slide-in Drawer with Backdrop */}
       <div
-        className={`fixed inset-0 z-50 lg:hidden transition-all duration-300 ${
+        className={`fixed inset-0 z-50 lg:hidden print:hidden transition-all duration-300 ${
           isMobileSidebarOpen
             ? "visible pointer-events-auto"
             : "invisible pointer-events-none"
@@ -57,11 +57,11 @@ export default function DashboardLayout({
       </div>
 
       {/* 3. Main Body Content Container with DashboardNavbar */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 print:block">
         <DashboardNavbar onToggleSidebar={() => setIsMobileSidebarOpen((prev) => !prev)} />
 
         {/* Page Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto relative">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 print:p-0 overflow-y-auto print:overflow-visible relative">
           {isPending && (
             <div className="absolute inset-0 z-20 bg-white/80 backdrop-blur-xs flex flex-col items-center justify-center">
               <Loader2 className="w-8 h-8 animate-spin text-[#073624] mb-3" />
