@@ -15,6 +15,8 @@ import {
   LogOut,
   ShieldCheck,
   X,
+  FileText,
+  ClipboardList,
 } from "lucide-react";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
@@ -59,6 +61,16 @@ export default function DashboardSidebar({ onClose }: DashboardSidebarProps) {
       title: "সকল ইউজার",
       href: "/dashboard/admin/alluser",
       icon: UserCheck,
+    },
+    {
+      title: "ক্যাম্প মিটিং ফরম",
+      href: "/dashboard/admin/campmeeting",
+      icon: FileText,
+    },
+    {
+      title: "আনসার বিদায়ের তালিকা",
+      href: "/dashboard/admin/ansarbiday",
+      icon: ClipboardList,
     },
   ];
 
