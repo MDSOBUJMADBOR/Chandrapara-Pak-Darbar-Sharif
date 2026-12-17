@@ -17,6 +17,7 @@ import {
   X,
   FileText,
   ClipboardList,
+  Wrench,
 } from "lucide-react";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
@@ -71,6 +72,11 @@ export default function DashboardSidebar({ onClose }: DashboardSidebarProps) {
       title: "আনসার বিদায়ের তালিকা",
       href: "/dashboard/admin/ansarbiday",
       icon: ClipboardList,
+    },
+    {
+      title: "ক্যাম্প সরঞ্জাম তালিকা",
+      href: "/dashboard/admin/campitems",
+      icon: Wrench,
     },
   ];
 
