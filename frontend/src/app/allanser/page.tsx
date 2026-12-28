@@ -327,7 +327,10 @@ export default function AllAnsarPage() {
                                 <th className="border-r border-black py-1 px-2 text-center font-normal">
                                     মাতা
                                 </th>
-                                <th className="border-r border-black py-1 px-2 text-center font-normal">
+                                <th
+                                    rowSpan={2}
+                                    className="border-r border-black py-1 px-2 text-center align-middle font-normal"
+                                >
                                     স্বাক্ষর
                                 </th>
                                 <th
@@ -352,9 +355,6 @@ export default function AllAnsarPage() {
                                 </th>
                                 <th className="border-r border-black py-1 px-2 text-center font-normal">
                                     পিতা
-                                </th>
-                                <th className="border-r border-black py-1 px-2 text-center font-normal">
-                                    তারিখ
                                 </th>
                             </tr>
                         </thead>
@@ -386,7 +386,10 @@ export default function AllAnsarPage() {
                                             <td className="border-r border-black py-1 px-2 text-xs sm:text-sm text-black text-center font-normal truncate">
                                                 {item?.motherName || ""}
                                             </td>
-                                            <td className="border-r border-black py-1 px-2 text-black font-normal"></td>
+                                            <td
+                                                rowSpan={2}
+                                                className="border-r border-black py-1 px-2 text-center align-middle text-black text-xs font-normal"
+                                            ></td>
                                             <td
                                                 rowSpan={2}
                                                 className="py-1 px-2 text-center align-middle text-black text-xs font-normal"
@@ -407,7 +410,6 @@ export default function AllAnsarPage() {
                                             <td className="border-r border-black py-1 px-2 text-xs sm:text-sm text-black text-center font-normal truncate">
                                                 {item?.fatherName || ""}
                                             </td>
-                                            <td className="border-r border-black py-1 px-2 text-black text-xs font-normal"></td>
                                         </tr>
                                     </React.Fragment>
                                 );
